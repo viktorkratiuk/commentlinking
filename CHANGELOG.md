@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file
 ### 🧪 Testing
 
 - Added VS Code extension test infrastructure using @vscode/test-cli, mocha, and a dedicated esbuild config for tests
+- Added infrastructure to test the release workflow locally via `act`
 
 ### 🧰 Scripts
 

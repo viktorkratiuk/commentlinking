@@ -19,6 +19,7 @@ jobs:
 
       - name: Transform tag (0.0.8 → v0.0.8)
         id: tag
+        if: ${{ !env.ACT }}
         run: |
           TAG_NAME="${GITHUB_REF#refs/tags/}"
           VERSION_TAG="v$TAG_NAME"
@@ -55,6 +56,7 @@ jobs:
 
       - name: Read CHANGELOG
         id: changelog
+        if: ${{ !env.ACT }}
         run: |
           VERSION="${{ steps.tag.outputs.version }}"
           CHANGELOG_CONTENT=$(awk "/^## v$VERSION( |\$)/{flag=1; next} /^## /{flag=0} flag" CHANGELOG.md)
@@ -63,6 +65,7 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release
+        if: ${{ !env.ACT }}
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.tag.outputs.version-tag }}
@@ -75,10 +78,12 @@ jobs:
           draft: false
 
       - name: Publish to VS Code Marketplace
+        if: ${{ !env.ACT }}
         run: |
           vsce publish -p ${{ secrets.VSCE_PAT }} --allow-missing-repository
 
       - name: Publish to OpenVSX
+        if: ${{ !env.ACT }}
         run: |
           pnpm install -g ovsx
           ovsx publish -p ${{ secrets.OVSX_PAT }}

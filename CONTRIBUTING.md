@@ -40,10 +40,12 @@
 - Run the test suite:
 
   ```bash
-  pnpm test
-  ```
+  # Runs the extension tests in a VS Code Extension Development Host
+  pnpm test:ext
 
-- Tests run inside a VS Code Extension Development Host — `@vscode/test-cli` downloads a separate isolated VS Code instance into `.vscode-test/` and launches it with the extension loaded (same mechanism as `F5`, but a dedicated copy for tests)
+  # Runs the release workflow's build steps locally via act (requires act + Docker)
+  pnpm test:ci
+  ```
 
 ---
 

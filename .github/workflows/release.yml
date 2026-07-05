@@ -37,7 +37,7 @@ jobs:
           node-version: "22"
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
           version: latest
 
@@ -46,9 +46,10 @@ jobs:
 
       - name: Build, package, and locate extension
         id: vsix
+        # npm avoids vsce's secretlint scan failure
         run: |
           pnpm run compile
-          pnpm install -g @vscode/vsce
+          npm install -g @vscode/vsce
           vsce package --allow-missing-repository
           echo "file=$(ls *.vsix | head -1)" >> $GITHUB_OUTPUT
 

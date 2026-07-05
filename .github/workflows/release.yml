@@ -84,6 +84,7 @@ jobs:
 
       - name: Publish to OpenVSX
         if: ${{ !env.ACT }}
+        # npm avoids ovsx's secretlint scan failure
         run: |
-          pnpm install -g ovsx
+          npm install -g ovsx
           ovsx publish -p ${{ secrets.OVSX_PAT }}

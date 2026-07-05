@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file
 
+## [Unreleased]
+
+### 🚀 CI/CD
+
+- Switched OpenVSX publish step from pnpm to npm to avoid ovsx's secretlint scan failure
+
 ## v1.0.4 (2026-07-05)
 
 ### ✨ Features

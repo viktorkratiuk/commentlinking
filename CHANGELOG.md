@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file
 
-## Unreleased
+## v1.0.4 (2026-07-05)
 
 ### ✨ Features
 

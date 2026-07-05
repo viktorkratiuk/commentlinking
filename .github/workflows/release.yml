@@ -55,7 +55,8 @@ jobs:
       - name: Read CHANGELOG
         id: changelog
         run: |
-          CHANGELOG_CONTENT=$(cat CHANGELOG.md)
+          VERSION="${{ steps.tag.outputs.version }}"
+          CHANGELOG_CONTENT=$(awk "/^## v$VERSION( |\$)/{flag=1; next} /^## /{flag=0} flag" CHANGELOG.md)
           echo "content<<EOF" >> $GITHUB_OUTPUT
           echo "$CHANGELOG_CONTENT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT

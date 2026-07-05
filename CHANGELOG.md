@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file
 ### 🧰 Scripts
 
 - Added pnpm-workspace.yaml to explicitly allow builds for esbuild and unrs-resolver
+- Fixed release workflow to extract only the current version's section from CHANGELOG instead of outputting the entire file
 
 ### 📚 Docs
 
